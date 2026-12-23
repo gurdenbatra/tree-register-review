@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+/* Mazius Display by Alberto Casagrande and Necto Mono by Marco Condello (Collletttivo), SIL Open Font License.
+   The files are subsets, and each keeps its licence notice inside. */
+@font-face { font-family: 'MaziusDisplay'; src: url('/fonts/MaziusDisplay-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'NectoMono'; src: url('/fonts/NectoMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+/* A field sheet: white paper, ink, ruled lines. Moss marks what will be saved, sorrel what needs care. */
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #1a1a1a;
+  --color-muted: #4a4a48;
+  --color-rule: #c4c8c0;
+  --color-wash: #eef2ea;
+  --color-moss: #42602f;
+  --color-sorrel: #8a3324;
+  --font-display: 'MaziusDisplay', Georgia, serif;
+  --font-label: 'NectoMono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.45; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+h2:focus { outline: none; } /* the sheet's title takes focus so it is read out; it is not a control */
+
+@layer components {
+  .label { font-family: var(--font-label); font-size: 0.75rem; color: var(--color-muted); }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--color-ink); background: var(--color-paper); font: inherit; cursor: pointer; }
+  .button:hover { background: var(--color-wash); }
+  .button:disabled { border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; background: var(--color-paper); }
+  .button-main { background: var(--color-ink); color: var(--color-paper); }
+  .button-main:hover { background: var(--color-moss); border-color: var(--color-moss); }
+  .field { width: 100%; max-width: 22rem; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--color-ink); background: var(--color-paper); font: inherit; }
+  textarea.field { padding: 0.5rem 0.75rem; max-width: none; }
+  kbd { font-family: var(--font-label); font-size: 0.75rem; padding: 0 0.3rem; border: 1px solid currentColor; opacity: 0.75; }
+}
