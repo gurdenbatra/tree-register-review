@@ -2,6 +2,8 @@
 
 A review queue for a city's tree register. An AI agent reads field reports and proposes changes to the register. A person approves each proposal, corrects it, or sends it back with a reason. Nothing is saved without that person's yes.
 
+Try it: https://gurdenbatra.github.io/tree-register-review/
+
 This is a small demo. The content is invented, and there is no agent and no server behind it: `src/api.ts` stands in for both, so the loading, empty and error states can be seen and tested.
 
 Built with React 19, TypeScript in strict mode, Vite and Tailwind CSS 4. Tested with Vitest, Testing Library, Playwright and axe.
